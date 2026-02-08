@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Labirent</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><h1>Labirent</h1><a href="../index.html">🔙 Geri</a></header>
+<canvas id="game" width="400" height="400"></canvas>
+<script>
+const cvs=document.getElementById("game"),ctx=cvs.getContext("2d");
+const size=40;
+let player={x:0,y:0};
+const maze=[
+ [0,1,0,0,0,1,0,0,0,0],
+ [0,1,0,1,0,1,0,1,1,0],
+ [0,0,0,1,0,0,0,0,1,0],
+ [1,1,0,1,1,1,1,0,1,0],
+ [0,0,0,0,0,0,0,0,1,0],
+ [0,1,1,1,1,1,1,0,1,0],
+ [0,0,0,0,0,0,1,0,0,0],
+ [0,1,1,1,1,0,1,1,1,0],
+ [0,0,0,0,0,0,0,0,1,0],
+ [1,1,1,1,1,1,1,0,0,0]
+];
+document.addEventListener("keydown",e=>{
+ let nx=player.x,ny=player.y;
+ if(e.key=="ArrowUp")ny--;
+ if(e.key=="ArrowDown")ny++;
+ if(e.key=="ArrowLeft")nx--;
+ if(e.key=="ArrowRight")nx++;
+ if(nx>=0&&nx<10&&ny>=0&&ny<10&&maze[ny][nx]==0)player={x:nx,y:ny};
+ if(player.x==9&&player.y==9)alert("Tebrikler! Labirenti tamamladın!");
+});
+function draw(){
+ ctx.clearRect(0,0,cvs.width,cvs.height);
+ for(let y=0;y<10;y++){
+   for(let x=0;x<10;x++){
+     ctx.fillStyle=maze[y][x]? "black":"white";
+     ctx.fillRect(x*size,y*size,size,size);
+     ctx.strokeRect(x*size,y*size,size,size);
+   }
+ }
+ ctx.fillStyle="blue";
+ ctx.fillRect(player.x*size,player.y*size,size,size);
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Top Sektirme</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><h1>Top Sektirme</h1><a href="../index.html">🔙 Geri</a></header>
+<canvas id="game" width="400" height="400"></canvas>
+<script>
+const cvs=document.getElementById("game"),ctx=cvs.getContext("2d");
+let x=200,y=200,vx=4,vy=4,r=15,score=0;
+function draw(){
+ ctx.clearRect(0,0,cvs.width,cvs.height);
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle="red";ctx.fill();
+ x+=vx;y+=vy;
+ if(x+r>cvs.width||x-r<0){vx=-vx;score++;}
+ if(y+r>cvs.height||y-r<0){vy=-vy;score++;}
+ ctx.fillStyle="black";ctx.font="20px Arial";ctx.fillText("Skor:"+score,10,30);
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

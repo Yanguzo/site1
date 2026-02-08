@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="UTF-8"><title>Flappy Bird</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<header><h1>Flappy Bird</h1><a href="../index.html">🔙 Geri</a></header>
+<canvas id="game" width="400" height="600"></canvas>
+<script>
+const cvs = document.getElementById("game"), ctx = cvs.getContext("2d");
+let bird={x:80,y:250,r:15,vy:0},pipes=[],score=0,over=false;
+const grav=0.5,jump=-8;
+document.addEventListener("keydown",()=>{if(!over)bird.vy=jump});
+document.addEventListener("mousedown",()=>{if(!over)bird.vy=jump});
+function addPipe(){if(over)return;let h=Math.random()*250+50;pipes.push({x:cvs.width,top:h,bottom:h+150,passed:false})}
+setInterval(addPipe,1500);
+function draw(){
+ if(over)return;
+ ctx.clearRect(0,0,cvs.width,cvs.height);
+ bird.vy+=grav;bird.y+=bird.vy;
+ ctx.fillStyle="yellow";ctx.beginPath();ctx.arc(bird.x,bird.y,bird.r,0,2*Math.PI);ctx.fill();
+ ctx.fillStyle="green";pipes.forEach(p=>{
+   p.x-=2;ctx.fillRect(p.x,0,60,p.top);ctx.fillRect(p.x,p.bottom,60,cvs.height-p.bottom);
+   if(!p.passed && p.x+60<bird.x){score++;p.passed=true;}
+   if(bird.x+bird.r>p.x&&bird.x-bird.r<p.x+60&&(bird.y-bird.r<p.top||bird.y+bird.r>p.bottom))end();
+ });
+ if(bird.y+bird.r>cvs.height||bird.y-bird.r<0)end();
+ ctx.fillStyle="black";ctx.font="30px Arial";ctx.fillText(score,20,40);
+ requestAnimationFrame(draw);
+}
+function end(){over=true;ctx.fillStyle="red";ctx.font="40px Arial";ctx.fillText("OYUN BİTTİ",80,300);}
+draw();
+</script>
+</body>
+</html>
